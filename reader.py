@@ -29,9 +29,7 @@ def loadPackets(filePath):
             packets.append(packet)
             
         return packets
-    
-def timePackets(packets):
-    return sorted(packets, key = lambda packet: packet.timestamp)
+
     
 
       

@@ -7,6 +7,11 @@
 - [dataclasses](https://docs.python.org/3/library/dataclasses.html): the first example is enough for now.
 - [pathlib](https://docs.python.org/3/library/pathlib.html): see "Basic use" and `Path.open`.
 
+## Step 2: Playback timing
+
+- [itertools.pairwise](https://docs.python.org/3/library/itertools.html#itertools.pairwise): compare each item with the next one.
+- [itertools.groupby](https://docs.python.org/3/library/itertools.html#itertools.groupby): group neighbouring items that share a value, such as a timestamp.
+
 ## Later steps: OSC output and data format
 
 - [python-osc](https://github.com/attwad/python-osc): the README has a short client example for sending messages.
