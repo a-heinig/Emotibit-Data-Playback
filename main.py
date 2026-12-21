@@ -1,7 +1,11 @@
-from reader import reader
+from reader import loadPackets
+from reader import timePackets
 
 fileSelection = input("Copy & Paste the CSV file path that you would like the reader to use: ").strip("'").strip('"')
 
-packets = reader(fileSelection)
+packets = loadPackets(fileSelection)
 
-print(packets)
+sort = timePackets(packets)
+
+print(sort)
+

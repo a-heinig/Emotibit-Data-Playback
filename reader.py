@@ -11,7 +11,7 @@ class Packet:
     reliability: int
     values: list[float]     
 
-def reader(filePath):
+def loadPackets(filePath):
     # fileSelection = input("Copy & Paste the CSV file path that you would like the reader to use: ").strip("'").strip('"')
     # print(fileSelection)
 
@@ -29,6 +29,9 @@ def reader(filePath):
             packets.append(packet)
             
         return packets
+    
+def timePackets(packets):
+    return sorted(packets, key = lambda packet: packet.timestamp)
     
 
       
