@@ -22,7 +22,7 @@ def playPacket(packets):
             tag = packet.typeTag
             
             client.send_message("/" + tag, samples)
-            print("/" + tag, samples)
+            print("/Emotibit/" + tag, samples)
 
             if (firstSnippet == 0):
 
