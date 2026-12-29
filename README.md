@@ -20,18 +20,44 @@ It was built for a live theatre project, where it lets the rest of a show be dev
 **macOS with Homebrew:** Tkinter is a separate package, so install it with `brew install python-tk@3.13` (matching your Python version).
 
 ## Setup
+1. Download the ZIP from this gitrepositiory and unzip the folder --> Put the folder in a location other than downloads
+2. Open your terminal or powershell
+3. Open the file directory/folder by copying the folder path and doing the following:
 
+**MacOS/Windows**
+```bash
+cd "pastePath/to/emotibit-data-playback"
+```
+
+4. Run the following commands dependent on your operating system
+
+**MacOS**
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        
 python -m pip install python-osc
 ```
 
-## Usage
+**Windows**
+```bash
+py -m venv .venv
+.venv\Scripts\activate
+py -m pip install python-osc
+```
 
+5. To open and run the program run the following command
+
+**MacOS**
 ```bash
 python main.py
 ```
+
+**Windows**
+```bash
+py main.py
+```
+
+## Usage
 
 1. Press **Browse...** (or paste a path) to choose an EmotiBit `.csv` recording.
 2. Set the **IP address** and **Port** of the OSC receiver. The defaults are `127.0.0.1` and `9000`, which send to the same computer.
