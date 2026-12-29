@@ -1,3 +1,6 @@
+# The user interface was completely made by AI (Claude Code). All other elements were made by Anderson Heinig
+# Last Updated: 2026/12/29
+
 import queue
 import threading
 from tkinter import *

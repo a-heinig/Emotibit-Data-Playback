@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Packaging output (PyInstaller)
+build/
+dist/
+*.spec
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Recorded biometric data and device metadata.
+# These files contain personal data (and device IDs), so they are not
+# committed by default. Remove this line only if you have permission to
+# publish a recording, or add a small anonymised sample instead.
+practicedata/
