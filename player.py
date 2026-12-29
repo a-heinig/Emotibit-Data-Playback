@@ -1,45 +1,36 @@
-from itertools import pairwise, groupby
-import time
+from itertools import groupby
 
 from pythonosc.udp_client import SimpleUDPClient
 
-client = SimpleUDPClient("127.0.0.1", 9000)
 
 def timePackets(packets):
     return sorted(packets, key = lambda packet: packet.timestamp)
 
-def playPacket(packets):
+
+def playPacket(packets, ip, port, stop_event):
+    """Send packets over OSC at their original timing.
+
+    Returns True if playback finished, False if stop_event was set first.
+    """
+    client = SimpleUDPClient(ip, port)
     workingData = timePackets(packets)
-    
-    firstSnippet = 0
-    
-    timeGroups = []
-    
+
+    if not workingData:
+        return True
+
+    previousTime = workingData[0].timestamp
+
     for timeSnippet, group in groupby(workingData, key = lambda packet: packet.timestamp):
 
+        timePassed = (timeSnippet - previousTime) * .001
+
+        # Like time.sleep(), but returns True immediately if Stop is pressed.
+        if stop_event.wait(timePassed):
+            return False
+
         for packet in group:
-            samples = packet.values
-            tag = packet.typeTag
-            
-            client.send_message("/" + tag, samples)
-            print("/Emotibit/" + tag, samples)
+            client.send_message("/" + packet.typeTag, packet.values)
 
-            if (firstSnippet == 0):
+        previousTime = timeSnippet
 
-                firstSnippet = timeSnippet
-
-                print(timeSnippet)
-                continue
-
-            print(timeSnippet)
-            secondSnippet = timeSnippet
-
-        timePassed = (secondSnippet - firstSnippet) * .001
-
-        print(timePassed)
-
-        time.sleep(timePassed)
-
-        firstSnippet = secondSnippet
-    
-    #group by function
+    return True
