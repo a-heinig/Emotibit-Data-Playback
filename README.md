@@ -4,69 +4,96 @@ Replays a previously recorded [EmotiBit](https://github.com/EmotiBit/EmotiBit_Do
 
 It was built for a live theatre project, where it lets the rest of a show be developed and rehearsed without a performer wearing a sensor.
 
+**Just want to run it?** Start at [Mac setup](#mac-setup) or [Windows setup](#windows-setup). If something goes wrong, see [Troubleshooting](#troubleshooting).
+
+## Before you start
+
+You need:
+
+- **Python 3.13**, installed once from [python.org for Mac](https://www.python.org/downloads/macos/) or [python.org for Windows](https://www.python.org/downloads/windows/).
+- **This project:** on its GitHub page, click **Code**, then **Download ZIP**. Unzip it and move the `Emotibit-Data-Playback-main` folder to your **Desktop**.
+- **An EmotiBit recording** (a `.csv` file). Recordings are not included in the download.
+- **An internet connection** the first time you run it.
+
+## Mac setup
+
+1. Open the **Terminal** app.
+2. Paste this and press Return to go to the project folder:
+
+```bash
+cd ~/Desktop/Emotibit-Data-Playback-main
+```
+
+3. Paste this and press Return to start the app:
+
+```bash
+zsh run.sh
+```
+
+The first run takes a little longer while it sets itself up. **To open the app again later, repeat these same steps.**
+
+If you put the folder somewhere else, type `cd ` (with a space), drag the folder onto the Terminal window, and press Return in place of step 2.
+
+## Windows setup
+
+These steps have not yet been tested on Windows.
+
+1. Open **PowerShell**.
+2. Go to the project folder:
+
+```powershell
+cd "$HOME\Desktop\Emotibit-Data-Playback-main"
+```
+
+3. Set it up (first time only):
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+4. Start the app:
+
+```powershell
+.venv\Scripts\python main.py
+```
+
+To open the app again later, do steps 1, 2 and 4.
+
+## Using the app
+
+1. Press **Browse...** and choose your `.csv` recording.
+2. Leave **IP address** as `127.0.0.1` and **Port** as `9000` if TouchDesigner is on the same computer. Otherwise, enter the IP address of the computer running TouchDesigner.
+3. Press **Play**. The bottom of the window shows the current status.
+4. Press **Stop** to end playback.
+
+## Receiving in TouchDesigner
+
+1. Add an **OSC In CHOP**.
+2. Set **Network Port** to `9000` (it must match the app).
+3. Make sure **Active** is on.
+
+Each type of sensor data arrives as its own channel.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `Python 3.13 was not found` | Install Python 3.13 from the link above, then run `zsh run.sh` again. |
+| `can't open input file: run.sh` | Terminal is not in the project folder. Repeat step 2 of the Mac setup. |
+| `no such file or directory` after `cd` | The folder has a different name or location. Use the drag-the-folder method above. |
+| A blank window, or a message that Tk is deprecated | Start the app with `zsh run.sh`, not `python main.py`. |
+| Nothing arrives in TouchDesigner | Check that the port matches, **Active** is on, and the app says it is playing. |
+
 ## Features
 
 - Reads EmotiBit CSV recordings (PPG, EDA, temperature, accelerometer, gyroscope, magnetometer, heart rate and more).
 - Plays packets back in timestamp order, waiting the same gaps as the original recording.
 - Sends one OSC message per packet to `/<type tag>` (for example `/AX` or `/PI`), with the packet's samples as the arguments.
 - Simple window to choose the file, set the destination IP and port, and start or stop playback.
-
-## Requirements
-
-- Python 3.10 or newer (developed on 3.13)
-- Tkinter (included with most Python installs; see the note below)
-- [`python-osc`](https://github.com/attwad/python-osc)
-
-**macOS with Homebrew:** Tkinter is a separate package, so install it with `brew install python-tk@3.13` (matching your Python version).
-
-## Setup
-1. Download the ZIP from this gitrepositiory and unzip the folder --> Put the folder in a location other than downloads
-2. Open your terminal or powershell
-3. Open the file directory/folder by copying the folder path and doing the following:
-
-**MacOS/Windows**
-```bash
-cd "pastePath/to/emotibit-data-playback"
-```
-
-4. Run the following commands dependent on your operating system
-
-**MacOS**
-```bash
-python3 -m venv .venv
-source .venv/bin/activate        
-python -m pip install python-osc
-```
-
-**Windows**
-```bash
-py -m venv .venv
-.venv\Scripts\activate
-py -m pip install python-osc
-```
-
-5. To open and run the program run the following command
-
-**MacOS**
-```bash
-python main.py
-```
-
-**Windows**
-```bash
-py main.py
-```
-
-## Usage
-
-1. Press **Browse...** (or paste a path) to choose an EmotiBit `.csv` recording.
-2. Set the **IP address** and **Port** of the OSC receiver. The defaults are `127.0.0.1` and `9000`, which send to the same computer.
-3. Press **Play**. The status line shows loading, playing, and finished or stopped.
-4. Press **Stop** at any time to end playback.
-
-### Receiving in TouchDesigner
-
-Add an **OSC In CHOP**, set its **Network Port** to the same port (default `9000`), and turn it on. Each type tag arrives as its own channel.
 
 ## How it works
 
@@ -107,4 +134,5 @@ This project was built as a learning exercise with help from Claude Code (Anthro
 
 - **User interface:** The Tkinter window in `main.py` was written by Claude Code. The change to `player.py` that accepts the IP, port and stop signal was written by Claude Code as part of the same work.
 - **Core code:** The CSV parsing in `reader.py`, the `Packet` record, and the original sorting, grouping and timing logic in `player.py` were written by the developer, Anderson Heinig. Claude Code explained concepts, pointed to documentation, diagnosed errors and reviewed the code, and made small fixes such as correcting indentation.
+- **Launcher:** `run.sh` and `requirements.txt` were written by Claude Code.
 - **Documentation:** This README, `.gitignore` and `references.md` were drafted by Claude Code and reviewed by the developer.

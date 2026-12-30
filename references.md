@@ -29,3 +29,8 @@
 - [python-osc](https://github.com/attwad/python-osc): the README has a short client example for sending messages.
 - [TouchDesigner OSC In CHOP](https://docs.derivative.ca/OSC_In_CHOP): the receiving end.
 - [EmotiBit docs](https://github.com/EmotiBit/EmotiBit_Docs): what the type tags and data format mean.
+
+## Distribution
+
+- Python installers for macOS (includes a current Tk): https://www.python.org/downloads/macos/
+- Python installers for Windows: https://www.python.org/downloads/windows/
